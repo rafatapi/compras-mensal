@@ -16,6 +16,10 @@ const status = document.querySelector("#status");
 const month = document.querySelector("#month");
 const year = document.querySelector("#year");
 const reset = document.querySelector("#reset");
+const resetPanel = document.querySelector("#reset-panel");
+const resetPeriod = document.querySelector("#reset-period");
+const cancelReset = document.querySelector("#cancel-reset");
+const confirmReset = document.querySelector("#confirm-reset");
 const filterButtons = Array.from(document.querySelectorAll(".filters button"));
 const rowsByCategory = [];
 const now = new Date();
@@ -157,6 +161,7 @@ function selectPeriod() {
   }
   const next = year.valueAsNumber + "-" + month.value;
   if (store.period === next) return;
+  hideReset();
   store.period = next;
   save();
   selectFilter("all");
@@ -165,12 +170,32 @@ function selectPeriod() {
 for (const button of filterButtons) button.addEventListener("click", () => selectFilter(button.id));
 month.addEventListener("change", selectPeriod);
 year.addEventListener("change", selectPeriod);
+function hideReset() {
+  resetPanel.hidden = true;
+  reset.setAttribute("aria-expanded", "false");
+}
+
 reset.addEventListener("click", () => {
+  if (!resetPanel.hidden) {
+    hideReset();
+    return;
+  }
   const period = month.selectedOptions[0].textContent + " de " + year.value;
-  if (!confirm("Reiniciar a lista de " + period + "? As compras marcadas serão desmarcadas e os itens dispensados voltarão à lista.")) return;
+  resetPeriod.textContent = period;
+  resetPanel.hidden = false;
+  reset.setAttribute("aria-expanded", "true");
+  cancelReset.focus();
+});
+cancelReset.addEventListener("click", () => {
+  hideReset();
+  reset.focus();
+});
+confirmReset.addEventListener("click", () => {
   delete store.lists[store.period];
   save();
   selectFilter("all");
+  hideReset();
+  reset.focus();
 });
 
 updateList();

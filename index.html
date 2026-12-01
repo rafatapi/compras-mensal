@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f1fc">
+  <meta name="theme-color" content="#f2f2f7">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Compras - Mensal</title>
   <link rel="manifest" href="./manifest.webmanifest">
@@ -32,7 +32,17 @@
   <main class="wrap">
     <div id="list"></div>
     <p id="empty" hidden></p>
-    <button id="reset" type="button">Reiniciar este mês</button>
+    <div class="reset-area">
+      <button id="reset" type="button" aria-expanded="false" aria-controls="reset-panel">Reiniciar este mês</button>
+      <div id="reset-panel" hidden>
+        <p>Reiniciar a lista de <strong id="reset-period"></strong>?</p>
+        <p>As compras serão desmarcadas e os itens dispensados voltarão à lista.</p>
+        <div class="reset-actions">
+          <button id="cancel-reset" type="button">Cancelar</button>
+          <button id="confirm-reset" type="button">Reiniciar lista</button>
+        </div>
+      </div>
+    </div>
     <noscript>Ative o JavaScript para usar a lista de compras.</noscript>
   </main>
 </body>
