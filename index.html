@@ -30,6 +30,14 @@
     </div>
   </header>
   <main class="wrap">
+    <form id="add-item">
+      <label for="item-name">Item provisório deste mês</label>
+      <div class="add-controls">
+        <input id="item-name" type="text" placeholder="Nome do item" maxlength="100" required>
+        <button type="submit">Adicionar</button>
+      </div>
+      <p id="add-status" role="status"></p>
+    </form>
     <div id="list"></div>
     <p id="empty" hidden></p>
     <div class="reset-area">

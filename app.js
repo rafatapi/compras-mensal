@@ -22,6 +22,9 @@ const cancelReset = document.querySelector("#cancel-reset");
 const confirmReset = document.querySelector("#confirm-reset");
 const filterButtons = Array.from(document.querySelectorAll(".filters button"));
 const rowsByCategory = [];
+const addForm = document.querySelector("#add-item");
+const itemName = document.querySelector("#item-name");
+const addStatus = document.querySelector("#add-status");
 const now = new Date();
 const currentMonth = String(now.getMonth() + 1).padStart(2, "0");
 const currentPeriod = now.getFullYear() + "-" + currentMonth;
@@ -79,40 +82,83 @@ function setItem(item, value) {
   updateList();
 }
 
-for (const [emoji, category, items] of categories) {
+function createCategory(emoji, category) {
   const section = document.createElement("section");
   const heading = document.createElement("h2");
-  const icon = document.createElement("span");
-  icon.setAttribute("aria-hidden", "true");
-  icon.textContent = emoji;
-  heading.append(icon, category);
-  const ul = document.createElement("ul");
-  const rows = [];
-
-  for (const item of items) {
-    const row = document.createElement("li");
-    const label = document.createElement("label");
-    const checkbox = document.createElement("input");
-    const name = document.createElement("span");
-    const skip = document.createElement("button");
-    checkbox.type = "checkbox";
-    checkbox.addEventListener("change", () => setItem(item, checkbox.checked ? "bought" : ""));
-    name.textContent = item;
-    skip.type = "button";
-    skip.addEventListener("click", () => {
-      const restore = skip.dataset.restore === "true";
-      setItem(item, restore ? "" : "skipped");
-      filterButtons.find((button) => button.id === (restore ? "all" : "skipped")).focus();
-    });
-    label.append(checkbox, name);
-    row.append(label, skip);
-    ul.append(row);
-    rows.push({ row, checkbox, skip, item });
+  if (emoji) {
+    const icon = document.createElement("span");
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = emoji;
+    heading.append(icon);
   }
+  heading.append(category);
+  const ul = document.createElement("ul");
   section.append(heading, ul);
   list.append(section);
-  rowsByCategory.push({ section, rows });
+  const group = { section, ul, rows: [] };
+  rowsByCategory.push(group);
+  return group;
 }
+
+function createRow(group, item, key = item) {
+  const row = document.createElement("li");
+  const label = document.createElement("label");
+  const checkbox = document.createElement("input");
+  const name = document.createElement("span");
+  const skip = document.createElement("button");
+  checkbox.type = "checkbox";
+  checkbox.addEventListener("change", () => setItem(key, checkbox.checked ? "bought" : ""));
+  name.textContent = item;
+  skip.type = "button";
+  skip.addEventListener("click", () => {
+    const restore = skip.dataset.restore === "true";
+    setItem(key, restore ? "" : "skipped");
+    filterButtons.find((button) => button.id === (restore ? "all" : "skipped")).focus();
+  });
+  label.append(checkbox, name);
+  row.append(label, skip);
+  group.ul.append(row);
+  group.rows.push({ row, checkbox, skip, item, key });
+}
+
+for (const [emoji, category, items] of categories) {
+  const group = createCategory(emoji, category);
+  for (const item of items) createRow(group, item);
+}
+
+const temporaryGroup = createCategory("", "Itens provisórios");
+list.prepend(temporaryGroup.section);
+const standardNames = categories.flatMap(([, , items]) => items);
+store.temporary ??= {};
+
+function renderTemporaryItems() {
+  temporaryGroup.ul.replaceChildren();
+  temporaryGroup.rows.length = 0;
+  for (const [index, name] of (store.temporary[store.period] ?? []).entries()) {
+    createRow(temporaryGroup, name, "temporary:" + index);
+  }
+}
+
+addForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = itemName.value.trim().replace(/\s+/g, " ");
+  const items = (store.temporary[store.period] ??= []);
+  const duplicate = [...standardNames, ...items].some((item) =>
+    item.localeCompare(name, "pt-BR", { sensitivity: "base" }) === 0
+  );
+  if (!name || duplicate) {
+    addStatus.textContent = duplicate ? "Esse item já está na lista deste mês." : "Digite o nome do item.";
+    itemName.focus();
+    return;
+  }
+  items.push(name);
+  createRow(temporaryGroup, name, "temporary:" + (items.length - 1));
+  save();
+  selectFilter("all");
+  itemName.value = "";
+  addStatus.textContent = "Item adicionado: " + name + ".";
+  itemName.focus();
+});
 
 function updateList() {
   const items = store.lists[store.period] ?? {};
@@ -121,8 +167,8 @@ function updateList() {
   let visible = 0;
   for (const { section, rows } of rowsByCategory) {
     let categoryVisible = false;
-    for (const { row, checkbox, skip, item } of rows) {
-      const value = items[item];
+    for (const { row, checkbox, skip, item, key } of rows) {
+      const value = items[key];
       const skipped = value === "skipped";
       checkbox.checked = value === "bought";
       checkbox.disabled = skipped;
@@ -163,6 +209,9 @@ function selectPeriod() {
   if (store.period === next) return;
   hideReset();
   store.period = next;
+  itemName.value = "";
+  addStatus.textContent = "";
+  renderTemporaryItems();
   save();
   selectFilter("all");
 }
@@ -198,6 +247,7 @@ confirmReset.addEventListener("click", () => {
   reset.focus();
 });
 
+renderTemporaryItems();
 updateList();
 showStatus();
 if ("serviceWorker" in navigator) {

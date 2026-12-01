@@ -59,3 +59,11 @@ li button { flex: 0 0 auto; min-width: 4.5rem; padding-inline: .3rem; background
   #confirm-reset { color: #241917; }
   :focus-visible { outline-color: #c7c7cc; }
 }
+
+#add-item { margin-top: .5rem; padding: .8rem; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+#add-item label { display: block; margin-bottom: .45rem; color: var(--muted); font-size: .875rem; font-weight: 650; }
+.add-controls { display: flex; gap: .5rem; }
+#item-name { flex: 1; min-width: 0; min-height: 44px; padding: .45rem .65rem; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: inherit; }
+.add-controls button { background: var(--accent); color: var(--surface); }
+#add-status { margin: .55rem 0 0; color: var(--muted); font-size: .8125rem; }
+#add-status:empty { display: none; }
