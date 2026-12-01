@@ -1,26 +1,37 @@
 * { box-sizing: border-box; }
-:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #192e28; background: #f6f3e9; }
+:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #27203c; background: #f5f1fc; }
 body { margin: 0; padding-bottom: max(2.5rem, env(safe-area-inset-bottom)); }
 .wrap { width: min(100% - 2rem, 42rem); margin-inline: auto; }
-.hero { padding: calc(2rem + env(safe-area-inset-top)) 0 1rem; background: #e8edda; border-bottom: 1px solid #d4ddc5; }
+.hero { padding: calc(2rem + env(safe-area-inset-top)) 0 1rem; background: #e9dff8; border-bottom: 1px solid #d7c7ed; }
 .brand { display: flex; align-items: center; gap: .8rem; }
-.brand span { display: grid; place-items: center; flex: 0 0 3rem; height: 3rem; background: #fffaf0; border-radius: 1rem; font-size: 1.5rem; }
+.brand img { display: grid; place-items: center; flex: 0 0 3rem; height: 3rem; background: #fffaff; border-radius: 1rem; font-size: 1.5rem; }
 h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(1.65rem, 6vw, 2.65rem); letter-spacing: -.035em; }
 .progress { display: grid; gap: .55rem; margin: 1.3rem 0 1rem; font-weight: 600; }
-progress { display: block; width: 100%; height: .6rem; border: 0; border-radius: 1rem; overflow: hidden; background: #cdd9c1; }
-progress::-webkit-progress-bar { background: #cdd9c1; }
-progress::-webkit-progress-value { background: #285841; }
-progress::-moz-progress-bar { background: #285841; }
+progress { display: block; width: 100%; height: .6rem; border: 0; border-radius: 1rem; overflow: hidden; background: #d9c9ee; }
+progress::-webkit-progress-bar { background: #d9c9ee; }
+progress::-webkit-progress-value { background: #66429d; }
+progress::-moz-progress-bar { background: #66429d; }
 .filters { display: flex; gap: .5rem; }
-button { min-height: 44px; padding: .5rem 1rem; background: #fffaf0; color: inherit; border: 1px solid #81957f; border-radius: 2rem; font: inherit; font-weight: 650; cursor: pointer; }
-button[aria-pressed="true"] { background: #214b37; color: white; border-color: #214b37; }
+button { min-height: 44px; padding: .5rem 1rem; background: #fffaff; color: inherit; border: 1px solid #8f78ac; border-radius: 2rem; font: inherit; font-weight: 650; cursor: pointer; }
+button[aria-pressed="true"] { background: #523183; color: white; border-color: #523183; }
 #status { margin: .65rem 0 0; font-size: .875rem; }
 #status:empty { display: none; }
-section { margin-top: 1.2rem; border: 1px solid #dddccd; border-radius: 1rem; background: #fffdf7; overflow: hidden; }
-h2 { margin: 0; display: flex; align-items: center; gap: .55rem; padding: .85rem 1rem; background: #efeee2; font-size: .94rem; }
+section { margin-top: 1.2rem; border: 1px solid #dfd3ee; border-radius: 1rem; background: #fffcff; overflow: hidden; }
+h2 { margin: 0; display: flex; align-items: center; gap: .55rem; padding: .85rem 1rem; background: #f1e9fb; font-size: .94rem; }
 ul { list-style: none; margin: 0; padding: 0 1rem; }
-li + li { border-top: 1px solid #efeee5; }
-label { display: flex; align-items: center; gap: .8rem; min-height: 48px; padding: .45rem 0; cursor: pointer; }
-input { flex: 0 0 auto; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: #285841; }
-input:checked + span { color: #526259; text-decoration: line-through; }
-:focus-visible { outline: 3px solid #376eab; outline-offset: 3px; }
+li + li { border-top: 1px solid #eee6f7; }
+li label { display: flex; align-items: center; gap: .8rem; min-height: 48px; padding: .45rem 0; cursor: pointer; }
+input[type="checkbox"] { flex: 0 0 auto; width: 1.35rem; height: 1.35rem; margin: 0; accent-color: #66429d; }
+input:checked + span { color: #625672; text-decoration: line-through; }
+:focus-visible { outline: 3px solid #6c30ae; outline-offset: 3px; }
+
+.period { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+.period label { display: grid; gap: .3rem; font-weight: 650; }
+.period select, .period input { min-height: 44px; padding: .45rem .6rem; border: 1px solid #8f78ac; border-radius: .6rem; background: #fffaff; color: inherit; font: inherit; }
+.period input { width: 6rem; }
+.filters { flex-wrap: wrap; }
+li { display: flex; align-items: center; justify-content: space-between; gap: .65rem; }
+li[hidden] { display: none; }
+li label { flex: 1; }
+li button { flex-shrink: 0; padding-inline: .6rem; margin-block: .25rem; font-size: .875rem; }
+#reset { margin-top: 1.25rem; }

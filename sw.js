@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const prefix = `compras-mensal-${scope}-`;
-const cacheName = `${prefix}v1`;
+const cacheName = `${prefix}v2`;
 const files = [
   "index.html", "style.css", "app.js", "manifest.webmanifest",
   "icon-180.png", "icon-192.png", "icon-512.png",
@@ -8,7 +8,7 @@ const files = [
 const [home] = files;
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(files)));
+  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(files)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
